@@ -1,0 +1,1258 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Master Konversi Satuan: Panjang, Luas & Volume</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- KaTeX CSS & JS untuk merender notasi dan rumus matematika dengan tajam -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+        onload="renderAllMath()"></script>
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.3s ease-out;
+        }
+        .tab-content.active {
+            display: block;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        .visual-card {
+            filter: drop-shadow(0px 6px 12px rgba(15, 23, 42, 0.08));
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col">
+
+    <!-- ===================================================================== -->
+    <!-- HEADER & NAVIGASI UTAMA                                               -->
+    <!-- ===================================================================== -->
+    <header class="bg-gradient-to-r from-indigo-700 via-blue-600 to-teal-600 text-white shadow-lg sticky top-0 z-50">
+        <div class="max-w-6xl mx-auto px-4 py-3 md:py-4 flex flex-col lg:flex-row justify-between items-center gap-3">
+            <!-- Judul Modul -->
+            <div class="flex items-center space-x-3 w-full lg:w-auto">
+                <div class="bg-white/20 p-2.5 rounded-2xl backdrop-blur-md shadow-inner text-2xl">📏</div>
+                <div>
+                    <h1 class="text-lg md:text-xl font-extrabold tracking-tight">Master Konversi Satuan: Panjang, Luas & Volume</h1>
+                    <p class="text-xs text-blue-100">Tangga Satuan 1D ($\times 10$), 2D ($\times 100$), 3D ($\times 1.000$), Jembatan Liter & Soal Cerita</p>
+                </div>
+            </div>
+
+            <!-- Navigasi Tab Berurutan -->
+            <nav class="flex overflow-x-auto no-scrollbar w-full lg:w-auto justify-start lg:justify-end gap-1.5 bg-black/20 p-1.5 rounded-xl backdrop-blur-sm text-xs">
+                <button onclick="switchTab('tujuan')" class="tab-btn whitespace-nowrap px-3.5 py-2 font-bold rounded-lg transition-all bg-white text-indigo-800 shadow" data-target="tujuan">🎯 1. Tujuan</button>
+                <button onclick="switchTab('warmup')" class="tab-btn whitespace-nowrap px-3.5 py-2 font-bold rounded-lg transition-all text-white hover:bg-white/15" data-target="warmup">🚀 2. Warm-Up</button>
+                <button onclick="switchTab('penerapan')" class="tab-btn whitespace-nowrap px-3.5 py-2 font-bold rounded-lg transition-all text-white hover:bg-white/15" data-target="penerapan">🌍 3. Penerapan Nyata</button>
+                <button onclick="switchTab('materi')" class="tab-btn whitespace-nowrap px-3.5 py-2 font-bold rounded-lg transition-all text-white hover:bg-white/15" data-target="materi">📚 4. Materi Lengkap</button>
+                <button onclick="switchTab('contoh')" class="tab-btn whitespace-nowrap px-3.5 py-2 font-bold rounded-lg transition-all text-white hover:bg-white/15" data-target="contoh">💡 5. Contoh Soal</button>
+                <button onclick="switchTab('latihan')" class="tab-btn whitespace-nowrap px-3.5 py-2 font-bold rounded-lg transition-all text-white hover:bg-white/15" data-target="latihan">✍️ 6. Latihan Terbimbing</button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Konten Utama -->
+    <main class="flex-grow max-w-6xl w-full mx-auto p-4 md:p-6">
+
+        <!-- =================================================================== -->
+        <!-- BAGIAN 1: TUJUAN PEMBELAJARAN                                       -->
+        <!-- =================================================================== -->
+        <section id="tujuan" class="tab-content active space-y-6">
+            <div class="bg-white rounded-3xl p-6 md:p-8 shadow-sm border border-slate-200 space-y-6">
+                <!-- Banner Koneksi dengan Modul Volume Sebelumnya -->
+                <div class="bg-gradient-to-r from-indigo-50 via-blue-50 to-teal-50 border border-indigo-200 rounded-2xl p-4 flex items-start sm:items-center gap-3.5">
+                    <span class="text-2xl mt-0.5 sm:mt-0">🧩</span>
+                    <p class="text-xs md:text-sm text-indigo-950 leading-relaxed">
+                        <strong>Menyambung Pemahaman Sebelumnya:</strong> Jika sebelumnya kita sudah membahas konversi volume dan kubus/balok satuan, kini kita menyatukan <strong>tiga tingkatan dimensi</strong> secara utuh: <strong>Panjang (1D)</strong>, <strong>Luas (2D — bagian yang paling sering tertukar!)</strong>, dan <strong>Volume (3D + Liter)</strong> dalam satu peta konsep yang jelas.
+                    </p>
+                </div>
+
+                <div class="max-w-3xl">
+                    <span class="inline-block bg-indigo-100 text-indigo-800 text-xs font-extrabold px-3 py-1 rounded-full mb-3">Kompetensi Target (Kelas 4–5 SD)</span>
+                    <h2 class="text-2xl md:text-3xl font-extrabold text-slate-900 mb-3">Tujuan Pembelajaran 🎯</h2>
+                    <p class="text-slate-600 text-sm md:text-base leading-relaxed">
+                        Setelah mengikuti seluruh bagian modul interaktif ini, kamu diharapkan mampu mencapai 4 tujuan berikut:
+                    </p>
+                </div>
+
+                <!-- 4 Kartu Tujuan Utama -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <div class="bg-gradient-to-br from-blue-50 to-indigo-50 p-5 rounded-2xl border border-blue-200">
+                        <div class="text-3xl mb-3">📏</div>
+                        <h3 class="font-extrabold text-indigo-950 mb-1.5 text-sm">1. Konversi Panjang (1D)</h3>
+                        <p class="text-xs text-slate-700 leading-relaxed">Mengubah satuan panjang ($\text{km}$ hingga $\text{mm}$) dengan aturan turun 1 tangga $\times 10$ dan naik 1 tangga $\div 10$.</p>
+                    </div>
+                    <div class="bg-gradient-to-br from-emerald-50 to-teal-50 p-5 rounded-2xl border border-emerald-200">
+                        <div class="text-3xl mb-3">⬜</div>
+                        <h3 class="font-extrabold text-emerald-950 mb-1.5 text-sm">2. Konversi Luas (2D)</h3>
+                        <p class="text-xs text-slate-700 leading-relaxed">Memahami alasan satuan luas berpangkat dua ($^2$), sehingga tiap 1 tangga bernilai $\times 100$ atau $\div 100$, termasuk $\text{are}$ & $\text{ha}$.</p>
+                    </div>
+                    <div class="bg-gradient-to-br from-amber-50 to-orange-50 p-5 rounded-2xl border border-amber-200">
+                        <div class="text-3xl mb-3">🧊</div>
+                        <h3 class="font-extrabold text-amber-950 mb-1.5 text-sm">3. Konversi Volume (3D)</h3>
+                        <p class="text-xs text-slate-700 leading-relaxed">Mengubah satuan kubik ($^3$, $\times 1.000$ / $\div 1.000$) dan satuan liter ($\times 10$ / $\div 10$) serta menghubungkan keduanya.</p>
+                    </div>
+                    <div class="bg-gradient-to-br from-purple-50 to-pink-50 p-5 rounded-2xl border border-purple-200">
+                        <div class="text-3xl mb-3">📝</div>
+                        <h3 class="font-extrabold text-purple-950 mb-1.5 text-sm">4. Soal Langsung & Cerita</h3>
+                        <p class="text-xs text-slate-700 leading-relaxed">Menyelesaikan konversi langsung maupun soal cerita kehidupan sehari-hari dengan menyamakan satuan terlebih dahulu.</p>
+                    </div>
+                </div>
+
+                <!-- Tombol Lanjut -->
+                <div class="bg-slate-900 text-white p-5 rounded-2xl flex flex-col sm:flex-row items-center justify-between gap-4">
+                    <div class="flex items-center gap-3.5">
+                        <span class="text-2xl">⚡</span>
+                        <div class="text-xs md:text-sm text-slate-200">
+                            <strong>Siap Pemanasan?</strong> Kita mulai dengan <strong>4 soal Warm-Up</strong> singkat untuk mengecek kepekaanmu terhadap dimensi panjang, luas, dan volume.
+                        </div>
+                    </div>
+                    <button onclick="switchTab('warmup')" class="w-full sm:w-auto whitespace-nowrap bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold px-6 py-3 rounded-xl shadow-md transition-all text-sm">
+                        Mulai Warm-Up (4 Soal) 🚀
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- =================================================================== -->
+        <!-- BAGIAN 2: WARM-UP (4 SOAL)                                          -->
+        <!-- =================================================================== -->
+        <section id="warmup" class="tab-content space-y-6">
+            <div class="bg-white rounded-3xl p-6 md:p-8 shadow-sm border border-slate-200">
+                <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-6 gap-3 border-b border-slate-100 pb-4">
+                    <div>
+                        <span class="inline-block bg-amber-100 text-amber-800 text-xs font-extrabold px-3 py-1 rounded-full mb-2">Pemanasan Awal</span>
+                        <h2 class="text-2xl font-extrabold text-slate-900">Warm-Up: 4 Soal Pemanasan 🚀</h2>
+                        <p class="text-slate-600 text-sm">Jawab 4 pertanyaan pemanasan ini untuk mengasah perbedaan antara panjang, luas, dan volume.</p>
+                    </div>
+                    <div class="bg-indigo-50 border border-indigo-200 px-4 py-2.5 rounded-xl text-xs font-extrabold text-indigo-800">
+                        Skor Warm-Up: <span id="warmup-score" class="text-base text-indigo-600">0</span> / 4
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <!-- Warmup 1: Membedakan Panjang, Luas, Volume -->
+                    <div class="warmup-card bg-slate-50 p-5 rounded-2xl border border-slate-200 flex flex-col justify-between" data-q="1">
+                        <div>
+                            <span class="text-xs font-extrabold text-indigo-600 uppercase">Warm-Up 1 • Mengenal Dimensi</span>
+                            <p class="font-bold text-slate-800 text-sm md:text-base mt-1 mb-4">
+                                Jika kamu ingin memasang <strong>keramik</strong> di seluruh lantai ruang tamu, pengukuran mana yang paling tepat digunakan?
+                            </p>
+                        </div>
+                        <div class="space-y-2">
+                            <button onclick="checkWarmup(1, this)" class="w-full p-3 rounded-xl bg-white border border-slate-300 hover:border-indigo-500 text-xs md:text-sm font-semibold transition-all text-left">A. Satuan panjang ($\text{m}$), karena hanya mengukur satu garis tepi</button>
+                            <button onclick="checkWarmup(1, this)" data-correct="true" class="w-full p-3 rounded-xl bg-white border border-slate-300 hover:border-indigo-500 text-xs md:text-sm font-semibold transition-all text-left">B. Satuan luas ($\text{m}^2$), karena menutupi permukaan bidang datar dua dimensi</button>
+                            <button onclick="checkWarmup(1, this)" class="w-full p-3 rounded-xl bg-white border border-slate-300 hover:border-indigo-500 text-xs md:text-sm font-semibold transition-all text-left">C. Satuan volume ($\text{m}^3$), karena lantai adalah bangun ruang</button>
+                            <div class="feedback-box hidden mt-3 p-3 rounded-xl text-xs font-semibold"></div>
+                        </div>
+                    </div>
+
+                    <!-- Warmup 2: Mengapa Luas x 100? -->
+                    <div class="warmup-card bg-slate-50 p-5 rounded-2xl border border-slate-200 flex flex-col justify-between" data-q="2">
+                        <div>
+                            <span class="text-xs font-extrabold text-emerald-600 uppercase">Warm-Up 2 • Logika Persegi Satuan</span>
+                            <div class="flex flex-col sm:flex-row items-start sm:items-center gap-3 mt-1 mb-4">
+                                <p class="font-bold text-slate-800 text-sm md:text-base flex-grow">
+                                    Sebuah persegi memiliki sisi $1\text{ dm}$. Karena $1\text{ dm} = 10\text{ cm}$, berapa banyak persegi kecil berukuran $1\text{ cm} \times 1\text{ cm}$ yang muat di dalamnya?
+                                </p>
+                                <!-- SVG Persegi 1 dm x 1 dm = 10 cm x 10 cm -->
+                                <div class="bg-white p-2 rounded-xl border border-slate-200 flex-shrink-0 visual-card">
+                                    <svg width="96" height="96" viewBox="0 0 100 100">
+                                        <rect x="18" y="18" width="64" height="64" fill="#d1fae5" stroke="#047857" stroke-width="2.5" rx="3"/>
+                                        <line x1="18" y1="34" x2="82" y2="34" stroke="#6ee7b7" stroke-width="1"/>
+                                        <line x1="18" y1="50" x2="82" y2="50" stroke="#6ee7b7" stroke-width="1"/>
+                                        <line x1="18" y1="66" x2="82" y2="66" stroke="#6ee7b7" stroke-width="1"/>
+                                        <line x1="34" y1="18" x2="34" y2="82" stroke="#6ee7b7" stroke-width="1"/>
+                                        <line x1="50" y1="18" x2="50" y2="82" stroke="#6ee7b7" stroke-width="1"/>
+                                        <line x1="66" y1="18" x2="66" y2="82" stroke="#6ee7b7" stroke-width="1"/>
+                                        <text x="34" y="13" fill="#065f46" font-size="9" font-weight="bold">1 dm = 10 cm</text>
+                                        <text x="50" y="94" text-anchor="middle" fill="#065f46" font-size="9" font-weight="bold">10 × 10 = 100</text>
+                                    </svg>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="space-y-2">
+                            <button onclick="checkWarmup(2, this)" class="w-full p-3 rounded-xl bg-white border border-slate-300 hover:border-indigo-500 text-xs md:text-sm font-semibold transition-all text-left">A. $10$ persegi kecil</button>
+                            <button onclick="checkWarmup(2, this)" data-correct="true" class="w-full p-3 rounded-xl bg-white border border-slate-300 hover:border-indigo-500 text-xs md:text-sm font-semibold transition-all text-left">B. $100$ persegi kecil ($10\text{ cm} \times 10\text{ cm} = 100\text{ cm}^2$)</button>
+                            <button onclick="checkWarmup(2, this)" class="w-full p-3 rounded-xl bg-white border border-slate-300 hover:border-indigo-500 text-xs md:text-sm font-semibold transition-all text-left">C. $1.000$ persegi kecil</button>
+                            <div class="feedback-box hidden mt-3 p-3 rounded-xl text-xs font-semibold"></div>
+                        </div>
+                    </div>
+
+                    <!-- Warmup 3: Membagi 100 saat Naik Tangga Luas -->
+                    <div class="warmup-card bg-slate-50 p-5 rounded-2xl border border-slate-200 flex flex-col justify-between" data-q="3">
+                        <div>
+                            <span class="text-xs font-extrabold text-teal-600 uppercase">Warm-Up 3 • Naik Tangga Luas</span>
+                            <p class="font-bold text-slate-800 text-sm md:text-base mt-1 mb-4">
+                                Jika kamu naik <strong>$1$ tangga</strong> pada satuan luas (misalnya dari $\text{cm}^2$ ke $\text{dm}^2$), operasi hitung apa yang digunakan?
+                            </p>
+                        </div>
+                        <div class="space-y-2">
+                            <button onclick="checkWarmup(3, this)" class="w-full p-3 rounded-xl bg-white border border-slate-300 hover:border-indigo-500 text-xs md:text-sm font-semibold transition-all text-left">A. Dibagi $10$</button>
+                            <button onclick="checkWarmup(3, this)" data-correct="true" class="w-full p-3 rounded-xl bg-white border border-slate-300 hover:border-indigo-500 text-xs md:text-sm font-semibold transition-all text-left">B. Dibagi $100$ (karena pangkat dua / $10 \times 10$)</button>
+                            <button onclick="checkWarmup(3, this)" class="w-full p-3 rounded-xl bg-white border border-slate-300 hover:border-indigo-500 text-xs md:text-sm font-semibold transition-all text-left">C. Dikali $100$</button>
+                            <div class="feedback-box hidden mt-3 p-3 rounded-xl text-xs font-semibold"></div>
+                        </div>
+                    </div>
+
+                    <!-- Warmup 4: Ingatan Jembatan Volume -->
+                    <div class="warmup-card bg-slate-50 p-5 rounded-2xl border border-slate-200 flex flex-col justify-between" data-q="4">
+                        <div>
+                            <span class="text-xs font-extrabold text-amber-600 uppercase">Warm-Up 4 • Jembatan Kubik & Liter</span>
+                            <p class="font-bold text-slate-800 text-sm md:text-base mt-1 mb-4">
+                                Sebuah kotak es bervolume $1\text{ dm}^3$ diisi air penuh. Berapa banyak air di dalamnya dalam satuan <strong>Liter</strong>?
+                            </p>
+                        </div>
+                        <div class="space-y-2">
+                            <button onclick="checkWarmup(4, this)" class="w-full p-3 rounded-xl bg-white border border-slate-300 hover:border-indigo-500 text-xs md:text-sm font-semibold transition-all text-left">A. $0,1\text{ Liter}$</button>
+                            <button onclick="checkWarmup(4, this)" data-correct="true" class="w-full p-3 rounded-xl bg-white border border-slate-300 hover:border-indigo-500 text-xs md:text-sm font-semibold transition-all text-left">B. $1\text{ Liter}$ (karena $1\text{ dm}^3 = 1\text{ Liter}$)</button>
+                            <button onclick="checkWarmup(4, this)" class="w-full p-3 rounded-xl bg-white border border-slate-300 hover:border-indigo-500 text-xs md:text-sm font-semibold transition-all text-left">C. $1.000\text{ Liter}$</button>
+                            <div class="feedback-box hidden mt-3 p-3 rounded-xl text-xs font-semibold"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-8 flex justify-between items-center pt-4 border-t border-slate-100">
+                    <button onclick="switchTab('tujuan')" class="text-slate-500 text-xs font-bold hover:text-slate-800">← Kembali ke Tujuan</button>
+                    <button onclick="switchTab('penerapan')" class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold px-6 py-3 rounded-xl shadow-md transition-all text-sm">
+                        Lanjut ke Penerapan Nyata 🌍
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- =================================================================== -->
+        <!-- BAGIAN 3: PENERAPAN NYATA                                           -->
+        <!-- =================================================================== -->
+        <section id="penerapan" class="tab-content space-y-6">
+            <div class="bg-white rounded-3xl p-6 md:p-8 shadow-sm border border-slate-200 space-y-6">
+                <div class="border-b border-slate-200 pb-4">
+                    <span class="inline-block bg-teal-100 text-teal-800 text-xs font-extrabold px-3 py-1 rounded-full mb-2">Konteks Kehidupan Sehari-Hari</span>
+                    <h2 class="text-2xl md:text-3xl font-extrabold text-slate-900">Penerapan Nyata Panjang, Luas & Volume 🌍</h2>
+                    <p class="text-slate-600 text-sm mt-1">Lihat bagaimana ketiga jenis satuan ini bekerja berdampingan dalam situasi nyata di sekitar kita.</p>
+                </div>
+
+                <!-- 3 Kartu Konteks Nyata -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <!-- Konteks 1: Lintasan & Pagar (Panjang) -->
+                    <div class="bg-blue-50/70 p-6 rounded-2xl border border-blue-200 space-y-3">
+                        <div class="flex items-center justify-between">
+                            <span class="text-3xl">🏃‍♂️</span>
+                            <span class="bg-blue-600 text-white text-[11px] font-extrabold px-2.5 py-1 rounded-full">Panjang (1 Dimensi)</span>
+                        </div>
+                        <h3 class="font-extrabold text-blue-950 text-base">Jarak Lari & Ukuran Pita</h3>
+                        <p class="text-xs text-slate-700 leading-relaxed">
+                            Saat berolahraga di lapangan sekolah, jarak tempuh lari sering dicatat dalam <strong>meter ($\text{m}$)</strong> atau <strong>kilometer ($\text{km}$)</strong>. Sementara panjang pita dekorasi diukur dalam <strong>sentimeter ($\text{cm}$)</strong> atau <strong>meter ($\text{m}$)</strong>.
+                        </p>
+                        <div class="bg-white p-3 rounded-xl border border-blue-100 text-xs text-blue-900 font-semibold">
+                            Contoh: Jarak $2,5\text{ km}$ sama dengan $2.500\text{ m}$.
+                        </div>
+                    </div>
+
+                    <!-- Konteks 2: Cat Tembok, Lantai & Kebun (Luas) -->
+                    <div class="bg-emerald-50/70 p-6 rounded-2xl border border-emerald-200 space-y-3">
+                        <div class="flex items-center justify-between">
+                            <span class="text-3xl">🖌️</span>
+                            <span class="bg-emerald-600 text-white text-[11px] font-extrabold px-2.5 py-1 rounded-full">Luas (2 Dimensi)</span>
+                        </div>
+                        <h3 class="font-extrabold text-emerald-950 text-base">Cat Dinding, Ubin & Lahan</h3>
+                        <p class="text-xs text-slate-700 leading-relaxed">
+                            Membeli cat tembok, memasang ubin lantai, atau menghitung luas taman bermain menggunakan satuan <strong>meter persegi ($\text{m}^2$)</strong> atau <strong>sentimeter persegi ($\text{cm}^2$)</strong>. Untuk kebun/sawah besar, digunakan juga <strong>are ($\text{a}$)</strong> dan <strong>hektare ($\text{ha}$)</strong>.
+                        </p>
+                        <div class="bg-white p-3 rounded-xl border border-emerald-100 text-xs text-emerald-900 font-semibold">
+                            Contoh: Lantai $6\text{ m}^2 = 60.000\text{ cm}^2$ (turun 2 tangga $\times 10.000$).
+                        </div>
+                    </div>
+
+                    <!-- Konteks 3: Toren Air & Bak Mandi (Volume) -->
+                    <div class="bg-amber-50/70 p-6 rounded-2xl border border-amber-200 space-y-3">
+                        <div class="flex items-center justify-between">
+                            <span class="text-3xl">🚿</span>
+                            <span class="bg-amber-600 text-white text-[11px] font-extrabold px-2.5 py-1 rounded-full">Volume (3 Dimensi)</span>
+                        </div>
+                        <h3 class="font-extrabold text-amber-950 text-base">Isi Toren, Bak & Botol</h3>
+                        <p class="text-xs text-slate-700 leading-relaxed">
+                            Ukuran ruang dalam toren air dinyatakan dalam <strong>$\text{m}^3$</strong> atau <strong>$\text{dm}^3$</strong>, sedangkan air yang terisi diukur dalam <strong>Liter ($\text{l}$)</strong>. Botol minuman kecil menggunakan <strong>mililiter ($\text{ml}$)</strong>.
+                        </p>
+                        <div class="bg-white p-3 rounded-xl border border-amber-100 text-xs text-amber-950 font-semibold">
+                            Contoh: Toren $1\text{ m}^3$ menampung $1.000\text{ Liter}$ air.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Skenario Mini Nyata -->
+                <div class="bg-slate-900 text-white p-6 rounded-2xl space-y-3">
+                    <div class="flex items-center gap-2.5">
+                        <span class="text-2xl">🏡</span>
+                        <h3 class="font-extrabold text-base md:text-lg text-teal-300">Situasi Nyata: Merenovasi Kamar & Mengisi Bak</h3>
+                    </div>
+                    <p class="text-xs md:text-sm text-slate-200 leading-relaxed">
+                        Bayangkan kamu merapikan kamar: mengukur panjang karpet memakai <strong>$\text{m}$</strong>, menghitung luas karpet dengan <strong>$\text{m}^2$</strong>, lalu mengisi bak penampungan air dengan <strong>Liter</strong>. Mengetahui perbedaan aturan tangga konversi membuat perhitunganmu tidak keliru antara $\times 10$, $\times 100$, dan $\times 1.000$!
+                    </p>
+                </div>
+
+                <div class="mt-6 flex justify-between items-center pt-4 border-t border-slate-100">
+                    <button onclick="switchTab('warmup')" class="text-slate-500 text-xs font-bold hover:text-slate-800">← Kembali ke Warm-Up</button>
+                    <button onclick="switchTab('materi')" class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold px-6 py-3 rounded-xl shadow-md transition-all text-sm">
+                        Lanjut ke Materi Lengkap & Tangga Konversi 📚
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- =================================================================== -->
+        <!-- BAGIAN 4: MATERI LENGKAP (PANJANG, LUAS, VOLUME + TANGGA & HUBUNGAN) -->
+        <!-- =================================================================== -->
+        <section id="materi" class="tab-content space-y-8">
+            <div class="bg-white rounded-3xl p-6 md:p-8 shadow-sm border border-slate-200 space-y-10">
+
+                <!-- Header Materi -->
+                <div class="border-b border-slate-200 pb-5">
+                    <span class="inline-block bg-indigo-100 text-indigo-800 text-xs font-extrabold px-3 py-1 rounded-full mb-2">Penjelasan Mendalam & Ilustrasi Tangga</span>
+                    <h2 class="text-2xl md:text-3xl font-extrabold text-slate-900">Materi Lengkap: Konversi Panjang, Luas & Volume 📚</h2>
+                    <p class="text-slate-600 text-sm mt-1">Pelajari pola hubungan antar-tangga konversi, khususnya pada <strong>satuan luas</strong> yang baru kita perdalam bersama panjang dan volume.</p>
+                </div>
+
+                <!-- 1. HUBUNGAN DUA ARAH TANGGA KONVERSI (ILUSTRASI UMUM) -->
+                <div class="bg-gradient-to-br from-slate-900 via-indigo-950 to-slate-900 text-white rounded-2xl p-6 space-y-5">
+                    <div class="flex flex-col md:flex-row md:items-center justify-between gap-2">
+                        <div>
+                            <span class="text-xs font-extrabold text-amber-300 uppercase tracking-wider">Aturan Utama Hubungan Tangga</span>
+                            <h3 class="text-lg md:text-xl font-extrabold">Cara Kerja Hubungan Turun & Naik Tangga</h3>
+                        </div>
+                        <span class="bg-white/10 border border-white/20 text-xs px-3 py-1 rounded-full font-bold text-teal-200">Kunci: Dimensi ($1$, $2$, atau $3$)</span>
+                    </div>
+
+                    <!-- SVG Ilustrasi Hubungan Tangga (Turun Kali vs Naik Bagi) -->
+                    <div class="bg-white/5 border border-white/10 rounded-2xl p-4 overflow-x-auto">
+                        <svg width="680" height="165" viewBox="0 0 680 165" class="mx-auto visual-card">
+                            <!-- Anak Tangga 1 -->
+                            <rect x="30" y="25" width="120" height="28" rx="6" fill="#3b82f6" stroke="#93c5fd" stroke-width="1.5"/>
+                            <text x="90" y="44" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="bold">Satuan Lebih Besar</text>
+
+                            <!-- Anak Tangga 2 -->
+                            <rect x="150" y="53" width="120" height="28" rx="6" fill="#2563eb" stroke="#93c5fd" stroke-width="1.5"/>
+                            <text x="210" y="72" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="bold">1 Tangga di Bawah</text>
+
+                            <!-- Anak Tangga 3 -->
+                            <rect x="270" y="81" width="120" height="28" rx="6" fill="#0d9488" stroke="#5eead4" stroke-width="1.5"/>
+                            <text x="330" y="100" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="bold">2 Tangga di Bawah</text>
+
+                            <!-- Anak Tangga 4 -->
+                            <rect x="390" y="109" width="140" height="28" rx="6" fill="#059669" stroke="#6ee7b7" stroke-width="1.5"/>
+                            <text x="460" y="128" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="bold">Satuan Lebih Kecil</text>
+
+                            <!-- Panah Turun (Kanan / Bawah) -->
+                            <path d="M 155 38 Q 210 38 210 49" fill="none" stroke="#4ade80" stroke-width="2.5" marker-end="url(#arrowGreen)"/>
+                            <text x="235" y="34" fill="#86efac" font-size="11" font-weight="bold">TURUN: DIKALI (×)</text>
+                            <text x="235" y="47" fill="#bbf7d0" font-size="10">Panjang: ×10 | Luas: ×100 | Volume: ×1.000</text>
+
+                            <!-- Panah Naik (Kiri / Atas) -->
+                            <path d="M 390 122 Q 330 122 330 105" fill="none" stroke="#fda4af" stroke-width="2.5"/>
+                            <text x="425" y="152" fill="#fda4af" font-size="11" font-weight="bold">NAIK: DIBAGI (÷)</text>
+                            <text x="220" y="152" fill="#fecdd3" font-size="10">Panjang: ÷10 | Luas: ÷100 | Volume: ÷1.000</text>
+                        </svg>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+                        <div class="bg-white/10 p-3.5 rounded-xl border border-white/15">
+                            <strong class="text-blue-300 block mb-1">1. Satuan Panjang (Pangkat 1)</strong>
+                            Turun $1$ tangga $= \times 10$ (geser koma kanan $1$ tempat). Naik $1$ tangga $= \div 10$ (geser koma kiri $1$ tempat).
+                        </div>
+                        <div class="bg-white/10 p-3.5 rounded-xl border border-emerald-400/50">
+                            <strong class="text-emerald-300 block mb-1">2. Satuan Luas (Pangkat 2)</strong>
+                            Turun $1$ tangga $= \times 100$ (geser koma kanan $2$ tempat). Naik $1$ tangga $= \div 100$ (geser koma kiri $2$ tempat).
+                        </div>
+                        <div class="bg-white/10 p-3.5 rounded-xl border border-white/15">
+                            <strong class="text-amber-300 block mb-1">3. Satuan Volume (Pangkat 3)</strong>
+                            Turun $1$ tangga $= \times 1.000$ (geser koma kanan $3$ tempat). Naik $1$ tangga $= \div 1.000$ (geser koma kiri $3$ tempat).
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 2. TANGGA KONVERSI PANJANG (1D) -->
+                <div class="space-y-4">
+                    <div class="flex items-center gap-3">
+                        <span class="bg-blue-600 text-white w-8 h-8 rounded-xl flex items-center justify-center font-extrabold shadow-sm">1</span>
+                        <h3 class="font-extrabold text-slate-900 text-lg md:text-xl">Tangga Konversi Satuan Panjang (1 Dimensi)</h3>
+                    </div>
+
+                    <div class="bg-blue-50/70 p-6 rounded-2xl border border-blue-200 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+                        <!-- Ilustrasi Tangga Panjang -->
+                        <div class="lg:col-span-6 bg-white p-4 rounded-2xl border border-blue-200 space-y-1.5 text-xs font-bold">
+                            <div class="text-center text-[11px] font-extrabold text-blue-800 uppercase mb-2">Tangga Satuan Panjang (Tiap 1 Tangga = $\times 10$ atau $\div 10$)</div>
+                            <div class="bg-blue-900 text-white p-2 rounded-lg w-full flex justify-between"><span>$\text{km}$ (Kilometer)</span><span class="text-blue-200 font-normal">1.000 m</span></div>
+                            <div class="bg-blue-800 text-white p-2 rounded-lg w-[90%] ml-auto flex justify-between"><span>$\text{hm}$ (Hektometer)</span><span class="text-blue-200 font-normal">100 m</span></div>
+                            <div class="bg-blue-700 text-white p-2 rounded-lg w-[80%] ml-auto flex justify-between"><span>$\text{dam}$ (Dekameter)</span><span class="text-blue-200 font-normal">10 m</span></div>
+                            <div class="bg-amber-500 text-white p-2 rounded-lg w-[70%] ml-auto shadow flex justify-between"><span>$\text{m}$ (Meter) ⭐</span><span class="text-amber-100 font-normal">Satuan Pokok</span></div>
+                            <div class="bg-blue-500 text-white p-2 rounded-lg w-[60%] ml-auto flex justify-between"><span>$\text{dm}$ (Desimeter)</span><span class="text-blue-100 font-normal">0,1 m</span></div>
+                            <div class="bg-blue-400 text-white p-2 rounded-lg w-[50%] ml-auto flex justify-between"><span>$\text{cm}$ (Sentimeter)</span><span class="text-blue-50 font-normal">0,01 m</span></div>
+                            <div class="bg-blue-300 text-blue-950 p-2 rounded-lg w-[40%] ml-auto flex justify-between"><span>$\text{mm}$ (Milimeter)</span><span class="text-blue-900 font-normal">0,001 m</span></div>
+                        </div>
+
+                        <!-- Penjelasan Panjang -->
+                        <div class="lg:col-span-6 space-y-3 text-xs md:text-sm text-slate-700">
+                            <h4 class="font-extrabold text-blue-950 text-base">Mengapa 1 Tangga Panjang Bernilai 10?</h4>
+                            <p class="leading-relaxed">
+                                Panjang hanya mengukur <strong>satu garis lurus</strong> (1 dimensi). Satu desimeter ($\text{dm}$) terbagi tepat menjadi $10$ bagian sentimeter ($\text{cm}$), dan $1\text{ cm}$ terbagi menjadi $10$ bagian milimeter ($\text{mm}$).
+                            </p>
+                            <div class="bg-white p-4 rounded-xl border border-blue-200 space-y-1.5 text-xs">
+                                <p class="font-bold text-emerald-700">⬇️ Turun $n$ tangga: Kalikan dengan $10^n$ (misal turun $2$ tangga $\rightarrow \times 100$).</p>
+                                <p class="font-bold text-rose-700">⬆️ Naik $n$ tangga: Bagi dengan $10^n$ (misal naik $3$ tangga $\rightarrow \div 1.000$).</p>
+                                <p class="text-slate-600 pt-1">Contoh cepat: $3\text{ m} = 3 \times 100\text{ cm} = 300\text{ cm}$; $450\text{ cm} = 450 \div 100\text{ m} = 4,5\text{ m}$.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 3. TANGGA KONVERSI LUAS (2D - FOKUS UTAMA BARU) -->
+                <div class="space-y-4">
+                    <div class="flex items-center gap-3">
+                        <span class="bg-emerald-600 text-white w-8 h-8 rounded-xl flex items-center justify-center font-extrabold shadow-sm">2</span>
+                        <h3 class="font-extrabold text-slate-900 text-lg md:text-xl">Tangga Konversi Satuan Luas (2 Dimensi — Persegi)</h3>
+                    </div>
+
+                    <div class="bg-emerald-50/70 p-6 rounded-2xl border border-emerald-200 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+                        <!-- Ilustrasi Tangga Luas -->
+                        <div class="lg:col-span-6 bg-white p-4 rounded-2xl border border-emerald-200 space-y-1.5 text-xs font-bold">
+                            <div class="text-center text-[11px] font-extrabold text-emerald-800 uppercase mb-2">Tangga Satuan Luas (Tiap 1 Tangga = $\times 100$ atau $\div 100$)</div>
+                            <div class="bg-emerald-900 text-white p-2 rounded-lg w-full flex justify-between"><span>$\text{km}^2$ (Kilometer persegi)</span><span class="text-emerald-200 font-normal">$\times 100$ tiap turun</span></div>
+                            <div class="bg-emerald-800 text-white p-2 rounded-lg w-[90%] ml-auto flex justify-between"><span>$\text{hm}^2$ / $\text{ha}$ (Hektare)</span><span class="text-emerald-200 font-normal">$1\text{ hm}^2 = 1\text{ ha}$</span></div>
+                            <div class="bg-emerald-700 text-white p-2 rounded-lg w-[80%] ml-auto flex justify-between"><span>$\text{dam}^2$ / $\text{a}$ (Are)</span><span class="text-emerald-200 font-normal">$1\text{ dam}^2 = 1\text{ are}$</span></div>
+                            <div class="bg-amber-500 text-white p-2 rounded-lg w-[70%] ml-auto shadow flex justify-between"><span>$\text{m}^2$ (Meter persegi) ⭐</span><span class="text-amber-100 font-normal">Satuan Pokok Luas</span></div>
+                            <div class="bg-emerald-500 text-white p-2 rounded-lg w-[60%] ml-auto flex justify-between"><span>$\text{dm}^2$ (Desimeter persegi)</span><span class="text-emerald-100 font-normal">$1\text{ m}^2 = 100\text{ dm}^2$</span></div>
+                            <div class="bg-emerald-400 text-white p-2 rounded-lg w-[50%] ml-auto flex justify-between"><span>$\text{cm}^2$ (Sentimeter persegi)</span><span class="text-emerald-50 font-normal">$1\text{ dm}^2 = 100\text{ cm}^2$</span></div>
+                            <div class="bg-emerald-300 text-emerald-950 p-2 rounded-lg w-[40%] ml-auto flex justify-between"><span>$\text{mm}^2$ (Milimeter persegi)</span><span class="text-emerald-900 font-normal">$1\text{ cm}^2 = 100\text{ mm}^2$</span></div>
+                        </div>
+
+                        <!-- Penjelasan Luas & Satuan Tanah -->
+                        <div class="lg:col-span-6 space-y-3 text-xs md:text-sm text-slate-700">
+                            <h4 class="font-extrabold text-emerald-950 text-base">Mengapa 1 Tangga Luas Bernilai 100?</h4>
+                            <p class="leading-relaxed">
+                                Luas mengukur <strong>dua arah sekaligus</strong> (panjang $\times$ lebar). Saat turun $1$ tangga, panjangnya dikali $10$ dan lebarnya juga dikali $10$, sehingga luasnya menjadi:
+                                $$10 \times 10 = \mathbf{100}$$
+                            </p>
+                            <div class="bg-white p-4 rounded-xl border border-emerald-200 space-y-1.5 text-xs">
+                                <p class="font-bold text-emerald-800">🌱 Satuan Lahan yang Sering Muncul di Soal:</p>
+                                <p>• $1\text{ ha}$ (Hektare) $= 1\text{ hm}^2 = 10.000\text{ m}^2$</p>
+                                <p>• $1\text{ are}$ ($\text{a}$) $= 1\text{ dam}^2 = 100\text{ m}^2$</p>
+                                <p>• $1\text{ ha} = 100\text{ are}$</p>
+                                <p class="text-slate-600 pt-1"><strong>Ingat:</strong> Turun $2$ tangga luas berarti dikali $100 \times 100 = \mathbf{10.000}$!</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 4. TANGGA KONVERSI VOLUME (3D + LITER) -->
+                <div class="space-y-4">
+                    <div class="flex items-center gap-3">
+                        <span class="bg-amber-500 text-white w-8 h-8 rounded-xl flex items-center justify-center font-extrabold shadow-sm">3</span>
+                        <h3 class="font-extrabold text-slate-900 text-lg md:text-xl">Tangga Konversi Satuan Volume (Kubik 3D & Liter)</h3>
+                    </div>
+
+                    <div class="bg-amber-50/70 p-6 rounded-2xl border border-amber-200 space-y-5">
+                        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                            <!-- Tangga Kubik -->
+                            <div class="bg-white p-4 rounded-2xl border border-amber-200 space-y-1.5 text-xs font-bold">
+                                <div class="text-center text-[11px] font-extrabold text-indigo-800 uppercase mb-2">Tangga Kubik (1 Tangga = $\times 1.000$ / $\div 1.000$)</div>
+                                <div class="bg-indigo-900 text-white p-1.5 rounded-lg w-full flex justify-between"><span>$\text{km}^3$</span><span class="text-indigo-200 font-normal">Kilometer kubik</span></div>
+                                <div class="bg-indigo-800 text-white p-1.5 rounded-lg w-[90%] ml-auto flex justify-between"><span>$\text{hm}^3$</span><span class="text-indigo-200 font-normal">Hektometer kubik</span></div>
+                                <div class="bg-indigo-700 text-white p-1.5 rounded-lg w-[80%] ml-auto flex justify-between"><span>$\text{dam}^3$</span><span class="text-indigo-200 font-normal">Dekameter kubik</span></div>
+                                <div class="bg-amber-500 text-white p-1.5 rounded-lg w-[70%] ml-auto flex justify-between"><span>$\text{m}^3$ ⭐</span><span class="text-amber-100 font-normal">Meter kubik</span></div>
+                                <div class="bg-indigo-500 text-white p-1.5 rounded-lg w-[60%] ml-auto flex justify-between"><span>$\text{dm}^3$</span><span class="text-indigo-100 font-normal">Desimeter kubik</span></div>
+                                <div class="bg-indigo-400 text-white p-1.5 rounded-lg w-[50%] ml-auto flex justify-between"><span>$\text{cm}^3$</span><span class="text-indigo-50 font-normal">Sentimeter kubik ($\text{cc}$)</span></div>
+                                <div class="bg-indigo-300 text-indigo-950 p-1.5 rounded-lg w-[40%] ml-auto flex justify-between"><span>$\text{mm}^3$</span><span class="text-indigo-900 font-normal">Milimeter kubik</span></div>
+                            </div>
+
+                            <!-- Tangga Liter -->
+                            <div class="bg-white p-4 rounded-2xl border border-amber-200 space-y-1.5 text-xs font-bold">
+                                <div class="text-center text-[11px] font-extrabold text-teal-800 uppercase mb-2">Tangga Liter (1 Tangga = $\times 10$ / $\div 10$)</div>
+                                <div class="bg-teal-900 text-white p-1.5 rounded-lg w-full flex justify-between"><span>$\text{kl}$</span><span class="text-teal-200 font-normal">Kiloliter</span></div>
+                                <div class="bg-teal-800 text-white p-1.5 rounded-lg w-[90%] ml-auto flex justify-between"><span>$\text{hl}$</span><span class="text-teal-200 font-normal">Hektoliter</span></div>
+                                <div class="bg-teal-700 text-white p-1.5 rounded-lg w-[80%] ml-auto flex justify-between"><span>$\text{dal}$</span><span class="text-teal-200 font-normal">Dekaliter</span></div>
+                                <div class="bg-amber-500 text-white p-1.5 rounded-lg w-[70%] ml-auto flex justify-between"><span>$\text{l}$ / $\text{L}$ ⭐</span><span class="text-amber-100 font-normal">Liter</span></div>
+                                <div class="bg-teal-500 text-white p-1.5 rounded-lg w-[60%] ml-auto flex justify-between"><span>$\text{dl}$</span><span class="text-teal-100 font-normal">Desiliter</span></div>
+                                <div class="bg-teal-400 text-white p-1.5 rounded-lg w-[50%] ml-auto flex justify-between"><span>$\text{cl}$</span><span class="text-teal-50 font-normal">Sentiliter</span></div>
+                                <div class="bg-teal-300 text-teal-950 p-1.5 rounded-lg w-[40%] ml-auto flex justify-between"><span>$\text{ml}$</span><span class="text-teal-900 font-normal">Mililiter</span></div>
+                            </div>
+                        </div>
+
+                        <!-- Jembatan Penghubung Utama -->
+                        <div class="bg-slate-900 text-white p-4 rounded-2xl flex flex-wrap justify-around items-center gap-4 text-center text-xs md:text-sm font-extrabold">
+                            <div><span class="text-teal-300 block text-[11px]">Jembatan Besar</span>$1\text{ m}^3 = 1\text{ kl} = 1.000\text{ l}$</div>
+                            <div class="bg-amber-400 text-slate-950 px-4 py-2 rounded-xl"><span class="block text-[10px] uppercase">Jembatan Utama</span>$1\text{ dm}^3 = 1\text{ Liter}$</div>
+                            <div><span class="text-cyan-300 block text-[11px]">Jembatan Kecil</span>$1\text{ cm}^3 = 1\text{ ml} = 1\text{ cc}$</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 5. KALKULATOR KONVERSI INTERAKTIF (PANJANG, LUAS, VOLUME) -->
+                <div class="bg-slate-900 text-white p-6 rounded-2xl space-y-4">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                        <div class="flex items-center gap-2">
+                            <span class="text-2xl">🧮</span>
+                            <h3 class="font-extrabold text-base md:text-lg text-teal-300">Simulator Konversi Panjang, Luas & Volume</h3>
+                        </div>
+                        <span class="text-xs text-slate-300">Uji coba konversi langsung di sini</span>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-12 gap-3 items-center text-slate-900">
+                        <div class="md:col-span-3">
+                            <label class="block text-[11px] font-bold text-slate-300 mb-1">Nilai Angka:</label>
+                            <input type="number" id="conv-val" value="5" oninput="updateConverter()" class="w-full px-3 py-2.5 rounded-xl font-extrabold bg-white border-2 border-teal-400 focus:outline-none">
+                        </div>
+                        <div class="md:col-span-4">
+                            <label class="block text-[11px] font-bold text-slate-300 mb-1">Satuan Asal:</label>
+                            <select id="conv-from" onchange="updateConverter()" class="w-full px-3 py-2.5 rounded-xl font-bold bg-white border-2 border-teal-400 focus:outline-none">
+                                <optgroup label="Panjang (1D)">
+                                    <option value="p_km">km</option>
+                                    <option value="p_hm">hm</option>
+                                    <option value="p_dam">dam</option>
+                                    <option value="p_m">m</option>
+                                    <option value="p_dm">dm</option>
+                                    <option value="p_cm">cm</option>
+                                    <option value="p_mm">mm</option>
+                                </optgroup>
+                                <optgroup label="Luas (2D)">
+                                    <option value="l_km2">km²</option>
+                                    <option value="l_hm2">hm² / ha</option>
+                                    <option value="l_dam2">dam² / are</option>
+                                    <option value="l_m2" selected>m²</option>
+                                    <option value="l_dm2">dm²</option>
+                                    <option value="l_cm2">cm²</option>
+                                    <option value="l_mm2">mm²</option>
+                                </optgroup>
+                                <optgroup label="Volume Kubik (3D)">
+                                    <option value="v_m3">m³</option>
+                                    <option value="v_dm3">dm³</option>
+                                    <option value="v_cm3">cm³ (cc)</option>
+                                    <option value="v_mm3">mm³</option>
+                                </optgroup>
+                                <optgroup label="Volume Liter">
+                                    <option value="v_kl">kl</option>
+                                    <option value="v_hl">hl</option>
+                                    <option value="v_dal">dal</option>
+                                    <option value="v_l">Liter (l)</option>
+                                    <option value="v_dl">dl</option>
+                                    <option value="v_cl">cl</option>
+                                    <option value="v_ml">ml</option>
+                                </optgroup>
+                            </select>
+                        </div>
+                        <div class="md:col-span-1 text-center font-extrabold text-amber-400 text-xl pt-4">➡️</div>
+                        <div class="md:col-span-4">
+                            <label class="block text-[11px] font-bold text-slate-300 mb-1">Satuan Tujuan:</label>
+                            <select id="conv-to" onchange="updateConverter()" class="w-full px-3 py-2.5 rounded-xl font-bold bg-white border-2 border-teal-400 focus:outline-none">
+                                <optgroup label="Panjang (1D)">
+                                    <option value="p_km">km</option>
+                                    <option value="p_hm">hm</option>
+                                    <option value="p_dam">dam</option>
+                                    <option value="p_m">m</option>
+                                    <option value="p_dm">dm</option>
+                                    <option value="p_cm">cm</option>
+                                    <option value="p_mm">mm</option>
+                                </optgroup>
+                                <optgroup label="Luas (2D)">
+                                    <option value="l_km2">km²</option>
+                                    <option value="l_hm2">hm² / ha</option>
+                                    <option value="l_dam2">dam² / are</option>
+                                    <option value="l_m2">m²</option>
+                                    <option value="l_dm2">dm²</option>
+                                    <option value="l_cm2" selected>cm²</option>
+                                    <option value="l_mm2">mm²</option>
+                                </optgroup>
+                                <optgroup label="Volume Kubik (3D)">
+                                    <option value="v_m3">m³</option>
+                                    <option value="v_dm3">dm³</option>
+                                    <option value="v_cm3">cm³ (cc)</option>
+                                    <option value="v_mm3">mm³</option>
+                                </optgroup>
+                                <optgroup label="Volume Liter">
+                                    <option value="v_kl">kl</option>
+                                    <option value="v_hl">hl</option>
+                                    <option value="v_dal">dal</option>
+                                    <option value="v_l">Liter (l)</option>
+                                    <option value="v_dl">dl</option>
+                                    <option value="v_cl">cl</option>
+                                    <option value="v_ml">ml</option>
+                                </optgroup>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div id="conv-output" class="bg-white/10 p-4 rounded-xl border border-white/15 text-sm space-y-1"></div>
+                </div>
+
+                <div class="mt-6 flex justify-between items-center pt-4 border-t border-slate-100">
+                    <button onclick="switchTab('penerapan')" class="text-slate-500 text-xs font-bold hover:text-slate-800">← Kembali ke Penerapan Nyata</button>
+                    <button onclick="switchTab('contoh')" class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold px-6 py-3 rounded-xl shadow-md transition-all text-sm">
+                        Lanjut ke Contoh Soal (Langsung & Cerita) 💡
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- =================================================================== -->
+        <!-- BAGIAN 5: CONTOH SOAL (SOAL LANGSUNG & KONTEKS SOAL CERITA)         -->
+        <!-- =================================================================== -->
+        <section id="contoh" class="tab-content space-y-6">
+            <div class="bg-white rounded-3xl p-6 md:p-8 shadow-sm border border-slate-200 space-y-8">
+                <div class="border-b border-slate-200 pb-4">
+                    <span class="inline-block bg-indigo-100 text-indigo-800 text-xs font-extrabold px-3 py-1 rounded-full mb-2">Pembahasan Runtut</span>
+                    <h2 class="text-2xl md:text-3xl font-extrabold text-slate-900">Contoh Soal: Soal Langsung & Konteks Soal Cerita 💡</h2>
+                    <p class="text-slate-600 text-sm mt-1">Perhatikan perbedaan cara berpikir pada <strong>soal konversi langsung</strong> dan <strong>soal cerita sehari-hari</strong> untuk panjang, luas, serta volume.</p>
+                </div>
+
+                <!-- BAGIAN A: CONTOH SOAL LANGSUNG -->
+                <div class="space-y-4">
+                    <h3 class="font-extrabold text-indigo-900 text-lg border-l-4 border-indigo-600 pl-3">A. Contoh Soal Langsung (Panjang, Luas & Volume)</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+                        <!-- Soal Langsung Panjang -->
+                        <div class="bg-blue-50/60 p-5 rounded-2xl border border-blue-200 space-y-3">
+                            <span class="bg-blue-600 text-white text-[11px] font-extrabold px-2.5 py-1 rounded-md">Langsung 1 • Panjang</span>
+                            <p class="font-bold text-slate-900 text-sm md:text-base">$3,4\text{ km} = \dots\text{ m}$</p>
+                            <div class="bg-white p-3.5 rounded-xl border border-blue-100 text-xs text-slate-700 space-y-1.5">
+                                <p><strong>1. Tangga:</strong> Dari $\text{km}$ ke $\text{m}$ turun <strong>$3$ tangga</strong> ($\text{hm} \rightarrow \text{dam} \rightarrow \text{m}$).</p>
+                                <p><strong>2. Aturan panjang:</strong> Tiap $1$ tangga $\times 10$, jadi turun $3$ tangga $= \times 1.000$.</p>
+                                <p><strong>3. Hitung:</strong> $3,4 \times 1.000 = \mathbf{3.400\text{ m}}$.</p>
+                            </div>
+                        </div>
+
+                        <!-- Soal Langsung Luas -->
+                        <div class="bg-emerald-50/60 p-5 rounded-2xl border border-emerald-200 space-y-3">
+                            <span class="bg-emerald-600 text-white text-[11px] font-extrabold px-2.5 py-1 rounded-md">Langsung 2 • Luas</span>
+                            <p class="font-bold text-slate-900 text-sm md:text-base">$7.500\text{ cm}^2 = \dots\text{ dm}^2$</p>
+                            <div class="bg-white p-3.5 rounded-xl border border-emerald-100 text-xs text-slate-700 space-y-1.5">
+                                <p><strong>1. Tangga:</strong> Dari $\text{cm}^2$ ke $\text{dm}^2$ naik <strong>$1$ tangga</strong>.</p>
+                                <p><strong>2. Aturan luas ($^2$):</strong> Naik $1$ tangga luas berarti dibagi <strong>$100$</strong>.</p>
+                                <p><strong>3. Hitung:</strong> $7.500 \div 100 = \mathbf{75\text{ dm}^2}$.</p>
+                            </div>
+                        </div>
+
+                        <!-- Soal Langsung Volume -->
+                        <div class="bg-amber-50/60 p-5 rounded-2xl border border-amber-200 space-y-3">
+                            <span class="bg-amber-600 text-white text-[11px] font-extrabold px-2.5 py-1 rounded-md">Langsung 3 • Volume</span>
+                            <p class="font-bold text-slate-900 text-sm md:text-base">$2,5\text{ m}^3 + 800\text{ Liter} = \dots\text{ Liter}$</p>
+                            <div class="bg-white p-3.5 rounded-xl border border-amber-100 text-xs text-slate-700 space-y-1.5">
+                                <p><strong>1. Jembatan volume:</strong> $1\text{ m}^3 = 1.000\text{ Liter}$.</p>
+                                <p><strong>2. Konversi:</strong> $2,5\text{ m}^3 = 2,5 \times 1.000 = \mathbf{2.500\text{ Liter}}$.</p>
+                                <p><strong>3. Jumlahkan:</strong> $2.500 + 800 = \mathbf{3.300\text{ Liter}}$.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- BAGIAN B: CONTOH KONTEKS SOAL CERITA -->
+                <div class="space-y-4">
+                    <h3 class="font-extrabold text-teal-900 text-lg border-l-4 border-teal-600 pl-3">B. Contoh Konteks Soal Cerita (Panjang, Luas & Volume)</h3>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+                        <!-- Cerita 1: Panjang -->
+                        <div class="bg-slate-50 p-5 rounded-2xl border border-slate-200 space-y-3">
+                            <span class="bg-blue-700 text-white text-[11px] font-extrabold px-2.5 py-1 rounded-md">Cerita 1 • Pita & Tali</span>
+                            <p class="text-xs md:text-sm font-semibold text-slate-800 leading-relaxed bg-white p-3.5 rounded-xl border border-slate-200">
+                                "Rina memiliki tali sepanjang <strong>$4\text{ m}$</strong>. Ia memotongnya untuk mengikat kado sepanjang <strong>$150\text{ cm}$</strong>. Berapa <strong>$\text{cm}$</strong> sisa tali Rina?"
+                            </p>
+                            <div class="bg-white p-3.5 rounded-xl border border-blue-200 text-xs text-slate-700 space-y-1">
+                                <p class="font-bold text-blue-800">Langkah Penyelesaian:</p>
+                                <p>• Samakan ke $\text{cm}$: $4\text{ m}$ turun $2$ tangga ($\times 100$) $= 400\text{ cm}$.</p>
+                                <p>• Kurangkan sisa tali: $400\text{ cm} - 150\text{ cm} = \mathbf{250\text{ cm}}$.</p>
+                            </div>
+                        </div>
+
+                        <!-- Cerita 2: Luas -->
+                        <div class="bg-slate-50 p-5 rounded-2xl border border-slate-200 space-y-3">
+                            <span class="bg-emerald-700 text-white text-[11px] font-extrabold px-2.5 py-1 rounded-md">Cerita 2 • Kebun & Lahan</span>
+                            <p class="text-xs md:text-sm font-semibold text-slate-800 leading-relaxed bg-white p-3.5 rounded-xl border border-slate-200">
+                                "Pak Budi memiliki kebun seluas <strong>$0,5\text{ hm}^2$</strong>. Sebagian kebun seluas <strong>$1.200\text{ m}^2$</strong> ditanami jagung. Berapa <strong>$\text{m}^2$</strong> sisa lahan yang belum ditanami?"
+                            </p>
+                            <div class="bg-white p-3.5 rounded-xl border border-emerald-200 text-xs text-slate-700 space-y-1">
+                                <p class="font-bold text-emerald-800">Langkah Penyelesaian:</p>
+                                <p>• Dari $\text{hm}^2$ ke $\text{m}^2$ turun $2$ tangga luas ($\times 10.000$): $0,5 \times 10.000 = 5.000\text{ m}^2$.</p>
+                                <p>• Kurangkan lahan: $5.000\text{ m}^2 - 1.200\text{ m}^2 = \mathbf{3.800\text{ m}^2}$.</p>
+                            </div>
+                        </div>
+
+                        <!-- Cerita 3: Volume -->
+                        <div class="bg-slate-50 p-5 rounded-2xl border border-slate-200 space-y-3">
+                            <span class="bg-amber-700 text-white text-[11px] font-extrabold px-2.5 py-1 rounded-md">Cerita 3 • Toren Air</span>
+                            <p class="text-xs md:text-sm font-semibold text-slate-800 leading-relaxed bg-white p-3.5 rounded-xl border border-slate-200">
+                                "Sebuah toren berisi <strong>$1.200\text{ Liter}$</strong> air. Pagi hari air terpakai <strong>$0,45\text{ m}^3$</strong>. Berapa <strong>Liter</strong> sisa air di dalam toren?"
+                            </p>
+                            <div class="bg-white p-3.5 rounded-xl border border-amber-200 text-xs text-slate-700 space-y-1">
+                                <p class="font-bold text-amber-800">Langkah Penyelesaian:</p>
+                                <p>• Ubah $0,45\text{ m}^3$ ke Liter ($\times 1.000$): $0,45 \times 1.000 = 450\text{ Liter}$.</p>
+                                <p>• Kurangkan sisa air: $1.200 - 450 = \mathbf{750\text{ Liter}}$.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-6 flex justify-between items-center pt-4 border-t border-slate-100">
+                    <button onclick="switchTab('materi')" class="text-slate-500 text-xs font-bold hover:text-slate-800">← Kembali ke Materi Lengkap</button>
+                    <button onclick="switchTab('latihan')" class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold px-6 py-3 rounded-xl shadow-md transition-all text-sm">
+                        Lanjut ke Latihan Soal Terbimbing (6 Soal) ✍️
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- =================================================================== -->
+        <!-- BAGIAN 6: LATIHAN SOAL TERBIMBING (6 SOAL)                           -->
+        <!-- =================================================================== -->
+        <section id="latihan" class="tab-content space-y-6">
+            <div class="bg-white rounded-3xl p-6 md:p-8 shadow-sm border border-slate-200 space-y-6">
+
+                <!-- Header & Skor -->
+                <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 border-b border-slate-200 pb-5">
+                    <div>
+                        <span class="inline-block bg-emerald-100 text-emerald-800 text-xs font-extrabold px-3 py-1 rounded-full mb-2">Latihan Bertahap</span>
+                        <h2 class="text-2xl font-extrabold text-slate-900">Latihan Soal Terbimbing ✍️</h2>
+                        <p class="text-slate-600 text-sm">Kerjakan langkah demi langkah pada setiap soal. Jika ragu, buka <strong>Bantuan Tangga & Rumus</strong> di bawah.</p>
+                    </div>
+                    <div class="bg-slate-900 text-white px-5 py-3 rounded-2xl text-center shadow-sm">
+                        <div class="text-[10px] uppercase tracking-wider text-slate-400 font-bold">Soal Tuntas</div>
+                        <div class="text-xl font-extrabold text-teal-400"><span id="guided-score">0</span> / 6 Soal</div>
+                    </div>
+                </div>
+
+                <!-- Kotak Bantuan Singkat -->
+                <div class="bg-amber-50 border border-amber-300 rounded-2xl p-4">
+                    <button onclick="toggleHintBox()" class="w-full flex justify-between items-center text-left font-extrabold text-amber-950 text-xs md:text-sm">
+                        <span>🆘 Buka / Tutup Bantuan Cepat Aturan Tangga (Panjang, Luas & Volume)</span>
+                        <span id="hint-arrow">▼</span>
+                    </button>
+                    <div id="hint-box" class="hidden mt-3 pt-3 border-t border-amber-200 grid grid-cols-1 md:grid-cols-3 gap-3 text-xs text-slate-700">
+                        <div class="bg-white p-3 rounded-xl border border-amber-100">
+                            <strong class="text-blue-700 block mb-1">Panjang (1D):</strong>
+                            $\text{km} \rightarrow \text{hm} \rightarrow \text{dam} \rightarrow \text{m} \rightarrow \text{dm} \rightarrow \text{cm} \rightarrow \text{mm}$<br>
+                            <em>Turun 1 = $\times 10$ | Naik 1 = $\div 10$</em>
+                        </div>
+                        <div class="bg-white p-3 rounded-xl border border-amber-100">
+                            <strong class="text-emerald-700 block mb-1">Luas (2D):</strong>
+                            $\text{km}^2 \rightarrow \text{hm}^2 \rightarrow \text{dam}^2 \rightarrow \text{m}^2 \rightarrow \text{dm}^2 \rightarrow \text{cm}^2 \rightarrow \text{mm}^2$<br>
+                            <em>Turun 1 = $\times 100$ | Naik 1 = $\div 100$</em>
+                        </div>
+                        <div class="bg-white p-3 rounded-xl border border-amber-100">
+                            <strong class="text-amber-700 block mb-1">Volume (3D & Liter):</strong>
+                            <em>Kubik: Turun 1 = $\times 1.000$ | Naik 1 = $\div 1.000$</em><br>
+                            <em>Liter: Turun 1 = $\times 10$ | $1\text{ m}^3 = 1.000\text{ l}$, $1\text{ dm}^3 = 1\text{ l}$</em>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Latihan 1: Langsung Panjang -->
+                <div class="bg-blue-50/40 p-5 rounded-2xl border-2 border-blue-200 space-y-3">
+                    <div class="flex justify-between items-center">
+                        <span class="text-xs font-extrabold bg-blue-600 text-white px-3 py-1 rounded-lg">Latihan 1 • Soal Langsung Panjang</span>
+                        <span id="badge-1" class="text-xs font-bold text-slate-400">Belum Selesai</span>
+                    </div>
+                    <p class="font-bold text-slate-900 text-sm md:text-base">Ubahlah satuan panjang berikut: <strong>$8,5\text{ dam} = \dots\text{ cm}$</strong></p>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-3 bg-white p-4 rounded-xl border border-slate-200 text-xs">
+                        <div>
+                            <label class="block font-bold text-slate-600 mb-1">Langkah 1: Dari $\text{dam}$ ke $\text{cm}$ turun berapa tangga?</label>
+                            <select id="q1-step" class="w-full p-2 border-2 border-slate-300 rounded-lg font-bold">
+                                <option value="">-- Pilih --</option>
+                                <option value="2">Turun 2 tangga (× 100)</option>
+                                <option value="3">Turun 3 tangga (× 1.000)</option>
+                                <option value="4">Turun 4 tangga (× 10.000)</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block font-bold text-slate-600 mb-1">Langkah 2: Hitung hasil akhirnya ($8,5 \times 1.000$):</label>
+                            <div class="flex items-center gap-2">
+                                <input type="number" id="q1-ans" placeholder="?" class="w-full p-2 border-2 border-slate-300 rounded-lg font-extrabold">
+                                <span class="font-bold">$\text{cm}$</span>
+                            </div>
+                        </div>
+                        <div class="flex items-end">
+                            <button onclick="checkQ1()" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-2.5 px-4 rounded-lg transition-all">Periksa</button>
+                        </div>
+                    </div>
+                    <div id="fb-1" class="hidden text-xs font-bold p-3 rounded-xl"></div>
+                </div>
+
+                <!-- Latihan 2: Langsung Luas -->
+                <div class="bg-emerald-50/40 p-5 rounded-2xl border-2 border-emerald-200 space-y-3">
+                    <div class="flex justify-between items-center">
+                        <span class="text-xs font-extrabold bg-emerald-600 text-white px-3 py-1 rounded-lg">Latihan 2 • Soal Langsung Luas</span>
+                        <span id="badge-2" class="text-xs font-bold text-slate-400">Belum Selesai</span>
+                    </div>
+                    <p class="font-bold text-slate-900 text-sm md:text-base">Ubahlah satuan luas berikut: <strong>$4\text{ m}^2 = \dots\text{ cm}^2$</strong></p>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-3 bg-white p-4 rounded-xl border border-slate-200 text-xs">
+                        <div>
+                            <label class="block font-bold text-slate-600 mb-1">Langkah 1: Pengali turun $2$ tangga luas ($\text{m}^2 \rightarrow \text{dm}^2 \rightarrow \text{cm}^2$):</label>
+                            <select id="q2-step" class="w-full p-2 border-2 border-slate-300 rounded-lg font-bold">
+                                <option value="">-- Pilih Pengali --</option>
+                                <option value="100">× 100</option>
+                                <option value="1000">× 1.000</option>
+                                <option value="10000">× 10.000 (100 × 100)</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block font-bold text-slate-600 mb-1">Langkah 2: Hitung $4 \times 10.000$:</label>
+                            <div class="flex items-center gap-2">
+                                <input type="number" id="q2-ans" placeholder="?" class="w-full p-2 border-2 border-slate-300 rounded-lg font-extrabold">
+                                <span class="font-bold">$\text{cm}^2$</span>
+                            </div>
+                        </div>
+                        <div class="flex items-end">
+                            <button onclick="checkQ2()" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-2.5 px-4 rounded-lg transition-all">Periksa</button>
+                        </div>
+                    </div>
+                    <div id="fb-2" class="hidden text-xs font-bold p-3 rounded-xl"></div>
+                </div>
+
+                <!-- Latihan 3: Langsung Volume -->
+                <div class="bg-amber-50/40 p-5 rounded-2xl border-2 border-amber-200 space-y-3">
+                    <div class="flex justify-between items-center">
+                        <span class="text-xs font-extrabold bg-amber-600 text-white px-3 py-1 rounded-lg">Latihan 3 • Soal Langsung Volume</span>
+                        <span id="badge-3" class="text-xs font-bold text-slate-400">Belum Selesai</span>
+                    </div>
+                    <p class="font-bold text-slate-900 text-sm md:text-base">Hitunglah konversi volume berikut: <strong>$9.000\text{ cm}^3 = \dots\text{ Liter}$</strong></p>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-3 bg-white p-4 rounded-xl border border-slate-200 text-xs">
+                        <div>
+                            <label class="block font-bold text-slate-600 mb-1">Langkah 1: Ubah $\text{cm}^3$ ke $\text{ml}$ ($1\text{ cm}^3 = 1\text{ ml}$):</label>
+                            <input type="number" id="q3-step" placeholder="Dalam ml" class="w-full p-2 border-2 border-slate-300 rounded-lg font-bold">
+                        </div>
+                        <div>
+                            <label class="block font-bold text-slate-600 mb-1">Langkah 2: Ubah $\text{ml}$ ke $\text{Liter}$ ($\div 1.000$):</label>
+                            <div class="flex items-center gap-2">
+                                <input type="number" step="any" id="q3-ans" placeholder="?" class="w-full p-2 border-2 border-slate-300 rounded-lg font-extrabold">
+                                <span class="font-bold">Liter</span>
+                            </div>
+                        </div>
+                        <div class="flex items-end">
+                            <button onclick="checkQ3()" class="w-full bg-amber-600 hover:bg-amber-700 text-white font-bold py-2.5 px-4 rounded-lg transition-all">Periksa</button>
+                        </div>
+                    </div>
+                    <div id="fb-3" class="hidden text-xs font-bold p-3 rounded-xl"></div>
+                </div>
+
+                <!-- Latihan 4: Soal Cerita Panjang -->
+                <div class="bg-sky-50/40 p-5 rounded-2xl border-2 border-sky-200 space-y-3">
+                    <div class="flex justify-between items-center">
+                        <span class="text-xs font-extrabold bg-sky-700 text-white px-3 py-1 rounded-lg">Latihan 4 • Soal Cerita Panjang</span>
+                        <span id="badge-4" class="text-xs font-bold text-slate-400">Belum Selesai</span>
+                    </div>
+                    <p class="text-xs md:text-sm font-semibold text-slate-800 bg-white p-3.5 rounded-xl border border-sky-100 leading-relaxed">
+                        "Jarak rumah Edo ke sekolah adalah <strong>$1,8\text{ km}$</strong>. Edo sudah berjalan sejauh <strong>$600\text{ m}$</strong>. Berapa <strong>meter ($\text{m}$)</strong> lagi jarak yang harus ditempuh Edo?"
+                    </p>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-3 bg-white p-4 rounded-xl border border-slate-200 text-xs">
+                        <div>
+                            <label class="block font-bold text-slate-600 mb-1">Langkah 1: Ubah $1,8\text{ km}$ ke $\text{m}$ ($1,8 \times 1.000$):</label>
+                            <input type="number" id="q4-step" placeholder="Jarak total (m)" class="w-full p-2 border-2 border-slate-300 rounded-lg font-bold">
+                        </div>
+                        <div>
+                            <label class="block font-bold text-slate-600 mb-1">Langkah 2: Kurangkan dengan $600\text{ m}$:</label>
+                            <div class="flex items-center gap-2">
+                                <input type="number" id="q4-ans" placeholder="?" class="w-full p-2 border-2 border-slate-300 rounded-lg font-extrabold">
+                                <span class="font-bold">$\text{m}$</span>
+                            </div>
+                        </div>
+                        <div class="flex items-end">
+                            <button onclick="checkQ4()" class="w-full bg-sky-700 hover:bg-sky-800 text-white font-bold py-2.5 px-4 rounded-lg transition-all">Periksa</button>
+                        </div>
+                    </div>
+                    <div id="fb-4" class="hidden text-xs font-bold p-3 rounded-xl"></div>
+                </div>
+
+                <!-- Latihan 5: Soal Cerita Luas -->
+                <div class="bg-teal-50/40 p-5 rounded-2xl border-2 border-teal-200 space-y-3">
+                    <div class="flex justify-between items-center">
+                        <span class="text-xs font-extrabold bg-teal-700 text-white px-3 py-1 rounded-lg">Latihan 5 • Soal Cerita Luas</span>
+                        <span id="badge-5" class="text-xs font-bold text-slate-400">Belum Selesai</span>
+                    </div>
+                    <p class="text-xs md:text-sm font-semibold text-slate-800 bg-white p-3.5 rounded-xl border border-teal-100 leading-relaxed">
+                        "Sebuah papan tulis memiliki luas <strong>$2\text{ m}^2$</strong>. Guru menempelkan kertas poster seluas <strong>$4.500\text{ cm}^2$</strong>. Berapa <strong>$\text{cm}^2$</strong> luas papan tulis yang belum tertempel poster?"
+                    </p>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-3 bg-white p-4 rounded-xl border border-slate-200 text-xs">
+                        <div>
+                            <label class="block font-bold text-slate-600 mb-1">Langkah 1: Ubah $2\text{ m}^2$ ke $\text{cm}^2$ ($2 \times 10.000$):</label>
+                            <input type="number" id="q5-step" placeholder="Luas papan (cm²)" class="w-full p-2 border-2 border-slate-300 rounded-lg font-bold">
+                        </div>
+                        <div>
+                            <label class="block font-bold text-slate-600 mb-1">Langkah 2: Kurangkan dengan $4.500\text{ cm}^2$:</label>
+                            <div class="flex items-center gap-2">
+                                <input type="number" id="q5-ans" placeholder="?" class="w-full p-2 border-2 border-slate-300 rounded-lg font-extrabold">
+                                <span class="font-bold">$\text{cm}^2$</span>
+                            </div>
+                        </div>
+                        <div class="flex items-end">
+                            <button onclick="checkQ5()" class="w-full bg-teal-700 hover:bg-teal-800 text-white font-bold py-2.5 px-4 rounded-lg transition-all">Periksa</button>
+                        </div>
+                    </div>
+                    <div id="fb-5" class="hidden text-xs font-bold p-3 rounded-xl"></div>
+                </div>
+
+                <!-- Latihan 6: Soal Cerita Volume -->
+                <div class="bg-purple-50/40 p-5 rounded-2xl border-2 border-purple-200 space-y-3">
+                    <div class="flex justify-between items-center">
+                        <span class="text-xs font-extrabold bg-purple-700 text-white px-3 py-1 rounded-lg">Latihan 6 • Soal Cerita Volume</span>
+                        <span id="badge-6" class="text-xs font-bold text-slate-400">Belum Selesai</span>
+                    </div>
+                    <p class="text-xs md:text-sm font-semibold text-slate-800 bg-white p-3.5 rounded-xl border border-purple-100 leading-relaxed">
+                        "Sebuah tangki air berkapasitas <strong>$2\text{ m}^3$</strong>. Air dialirkan keluar sebanyak <strong>$650\text{ Liter}$</strong>. Berapa <strong>Liter</strong> sisa air di dalam tangki?"
+                    </p>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-3 bg-white p-4 rounded-xl border border-slate-200 text-xs">
+                        <div>
+                            <label class="block font-bold text-slate-600 mb-1">Langkah 1: Ubah $2\text{ m}^3$ ke Liter ($2 \times 1.000$):</label>
+                            <input type="number" id="q6-step" placeholder="Isi awal (Liter)" class="w-full p-2 border-2 border-slate-300 rounded-lg font-bold">
+                        </div>
+                        <div>
+                            <label class="block font-bold text-slate-600 mb-1">Langkah 2: Kurangkan dengan $650\text{ Liter}$:</label>
+                            <div class="flex items-center gap-2">
+                                <input type="number" id="q6-ans" placeholder="?" class="w-full p-2 border-2 border-slate-300 rounded-lg font-extrabold">
+                                <span class="font-bold">Liter</span>
+                            </div>
+                        </div>
+                        <div class="flex items-end">
+                            <button onclick="checkQ6()" class="w-full bg-purple-700 hover:bg-purple-800 text-white font-bold py-2.5 px-4 rounded-lg transition-all">Periksa</button>
+                        </div>
+                    </div>
+                    <div id="fb-6" class="hidden text-xs font-bold p-3 rounded-xl"></div>
+                </div>
+
+                <!-- Banner Selesai -->
+                <div id="completion-box" class="hidden bg-gradient-to-r from-indigo-600 via-blue-600 to-teal-600 text-white p-6 rounded-2xl text-center space-y-2 shadow-lg">
+                    <div class="text-4xl">🌟🏆</div>
+                    <h3 class="text-xl font-extrabold">Hebat Sekali! Semua Latihan Konversi Selesai!</h3>
+                    <p class="text-xs md:text-sm text-blue-100">Kamu telah menuntaskan konversi satuan panjang, luas, dan volume beserta soal langsung dan soal ceritanya.</p>
+                </div>
+
+                <div class="mt-6 flex justify-between items-center pt-4 border-t border-slate-100">
+                    <button onclick="switchTab('contoh')" class="text-slate-500 text-xs font-bold hover:text-slate-800">← Kembali ke Contoh Soal</button>
+                    <button onclick="resetGuided()" class="text-xs font-bold text-rose-600 hover:underline">🔄 Ulangi Latihan Terbimbing</button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-slate-200 py-5 mt-12 text-center text-xs text-slate-500">
+        <p>Modul Interaktif Matematika • Konversi Satuan Panjang (1D), Luas (2D) & Volume (3D & Liter)</p>
+    </footer>
+
+    <!-- ===================================================================== -->
+    <!-- JAVASCRIPT INTERAKTIF                                                 -->
+    <!-- ===================================================================== -->
+    <script>
+        // Merender rumus KaTeX di elemen target atau seluruh dokumen
+        function renderAllMath(rootEl = document.body) {
+            if (typeof renderMathInElement === 'function') {
+                renderMathInElement(rootEl, {
+                    delimiters: [
+                        { left: '$$', right: '$$', display: true },
+                        { left: '$', right: '$', display: false }
+                    ],
+                    throwOnError: false
+                });
+            }
+        }
+
+        // Navigasi antar-bagian modul (1 s.d. 6)
+        function switchTab(targetId) {
+            document.querySelectorAll('.tab-content').forEach(sec => sec.classList.remove('active'));
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('bg-white', 'text-indigo-800', 'shadow');
+                btn.classList.add('text-white', 'hover:bg-white/15');
+            });
+
+            const sec = document.getElementById(targetId);
+            if (sec) {
+                sec.classList.add('active');
+                renderAllMath(sec);
+            }
+
+            const activeBtn = document.querySelector(`button[data-target="${targetId}"]`);
+            if (activeBtn) {
+                activeBtn.classList.remove('text-white', 'hover:bg-white/15');
+                activeBtn.classList.add('bg-white', 'text-indigo-800', 'shadow');
+            }
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Logika 4 Soal Warm-Up
+        let warmupScore = 0;
+        const warmupDone = {};
+
+        function checkWarmup(qNum, btn) {
+            if (warmupDone[qNum]) return;
+            warmupDone[qNum] = true;
+
+            const card = btn.closest('.warmup-card');
+            const allBtns = card.querySelectorAll('button');
+            const fb = card.querySelector('.feedback-box');
+            const isCorrect = btn.getAttribute('data-correct') === 'true';
+
+            allBtns.forEach(b => {
+                b.disabled = true;
+                if (b.getAttribute('data-correct') === 'true') {
+                    b.classList.add('bg-emerald-50', 'border-emerald-500', 'text-emerald-900');
+                }
+            });
+
+            fb.classList.remove('hidden');
+            if (isCorrect) {
+                warmupScore++;
+                btn.classList.add('bg-emerald-100', 'border-emerald-600');
+                fb.className = 'feedback-box mt-3 p-3 rounded-xl text-xs font-bold bg-emerald-100 text-emerald-800';
+                fb.textContent = '✅ Benar! Pemahaman awalmu sudah sangat bagus.';
+            } else {
+                btn.classList.add('bg-rose-100', 'border-rose-500', 'text-rose-900');
+                fb.className = 'feedback-box mt-3 p-3 rounded-xl text-xs font-bold bg-rose-100 text-rose-800';
+                fb.textContent = '❌ Belum tepat. Lihat jawaban yang ditandai hijau di atas sebagai penjelasan.';
+            }
+
+            document.getElementById('warmup-score').textContent = warmupScore;
+        }
+
+        // Simulator Konversi: faktor konversi ke satuan dasar per kategori (meter, meter², liter)
+        const unitMeta = {
+            // Panjang (basis meter)
+            'p_km':  { cat: 'panjang', label: 'km',    factorToBase: 1000 },
+            'p_hm':  { cat: 'panjang', label: 'hm',    factorToBase: 100 },
+            'p_dam': { cat: 'panjang', label: 'dam',   factorToBase: 10 },
+            'p_m':   { cat: 'panjang', label: 'm',     factorToBase: 1 },
+            'p_dm':  { cat: 'panjang', label: 'dm',    factorToBase: 0.1 },
+            'p_cm':  { cat: 'panjang', label: 'cm',    factorToBase: 0.01 },
+            'p_mm':  { cat: 'panjang', label: 'mm',    factorToBase: 0.001 },
+
+            // Luas (basis meter²)
+            'l_km2':  { cat: 'luas', label: 'km²',        factorToBase: 1e6 },
+            'l_hm2':  { cat: 'luas', label: 'hm² (ha)',   factorToBase: 1e4 },
+            'l_dam2': { cat: 'luas', label: 'dam² (are)', factorToBase: 100 },
+            'l_m2':   { cat: 'luas', label: 'm²',         factorToBase: 1 },
+            'l_dm2':  { cat: 'luas', label: 'dm²',        factorToBase: 0.01 },
+            'l_cm2':  { cat: 'luas', label: 'cm²',        factorToBase: 0.0001 },
+            'l_mm2':  { cat: 'luas', label: 'mm²',        factorToBase: 1e-6 },
+
+            // Volume (basis liter = 1 dm³)
+            'v_kl':  { cat: 'volume', label: 'kl',    factorToBase: 1000 },
+            'v_hl':  { cat: 'volume', label: 'hl',    factorToBase: 100 },
+            'v_dal': { cat: 'volume', label: 'dal',   factorToBase: 10 },
+            'v_l':   { cat: 'volume', label: 'Liter', factorToBase: 1 },
+            'v_dl':  { cat: 'volume', label: 'dl',    factorToBase: 0.1 },
+            'v_cl':  { cat: 'volume', label: 'cl',    factorToBase: 0.01 },
+            'v_ml':  { cat: 'volume', label: 'ml',    factorToBase: 0.001 },
+            'v_m3':  { cat: 'volume', label: 'm³',    factorToBase: 1000 },
+            'v_dm3': { cat: 'volume', label: 'dm³',   factorToBase: 1 },
+            'v_cm3': { cat: 'volume', label: 'cm³',   factorToBase: 0.001 },
+            'v_mm3': { cat: 'volume', label: 'mm³',   factorToBase: 1e-6 }
+        };
+
+        function updateConverter() {
+            const raw = parseFloat(document.getElementById('conv-val').value);
+            const fromKey = document.getElementById('conv-from').value;
+            const toKey = document.getElementById('conv-to').value;
+            const out = document.getElementById('conv-output');
+
+            if (isNaN(raw)) {
+                out.innerHTML = `<p class="text-amber-300 font-bold text-xs">⚠️ Masukkan angka terlebih dahulu.</p>`;
+                return;
+            }
+
+            const fromObj = unitMeta[fromKey];
+            const toObj = unitMeta[toKey];
+
+            if (fromObj.cat !== toObj.cat) {
+                out.innerHTML = `
+                    <p class="text-rose-300 font-bold text-xs">
+                        ⚠️ Satuan beda jenis: <strong>${fromObj.label}</strong> (${fromObj.cat}) tidak dapat langsung disamakan dengan <strong>${toObj.label}</strong> (${toObj.cat}). Pilih satuan dalam jenis yang sama!
+                    </p>
+                `;
+                return;
+            }
+
+            const baseVal = raw * fromObj.factorToBase;
+            const converted = baseVal / toObj.factorToBase;
+            const ratio = fromObj.factorToBase / toObj.factorToBase;
+
+            const fmtVal = Number(raw.toPrecision(10)).toLocaleString('id-ID', { maximumFractionDigits: 8 });
+            const fmtRes = Number(converted.toPrecision(10)).toLocaleString('id-ID', { maximumFractionDigits: 8 });
+
+            let desc = '';
+            if (Math.abs(ratio - 1) < 1e-12) {
+                desc = `Satuan setara ($\times 1$).`;
+            } else if (ratio > 1) {
+                desc = `Dikalikan dengan <strong>${Number(ratio.toPrecision(10)).toLocaleString('id-ID')}</strong>.`;
+            } else {
+                desc = `Dibagi dengan <strong>${Number((1 / ratio).toPrecision(10)).toLocaleString('id-ID')}</strong>.`;
+            }
+
+            out.innerHTML = `
+                <div class="text-base md:text-lg font-extrabold text-white">
+                    ${fmtVal} ${fromObj.label} = <span class="bg-amber-400 text-slate-950 px-2.5 py-0.5 rounded-lg">${fmtRes} ${toObj.label}</span>
+                </div>
+                <p class="text-xs text-slate-300">💡 Kategori <strong>${fromObj.cat.toUpperCase()}</strong>: ${desc}</p>
+            `;
+        }
+
+        // Toggle kotak bantuan di Latihan Terbimbing
+        function toggleHintBox() {
+            const box = document.getElementById('hint-box');
+            const arrow = document.getElementById('hint-arrow');
+            box.classList.toggle('hidden');
+            arrow.textContent = box.classList.contains('hidden') ? '▼' : '▲';
+            if (!box.classList.contains('hidden')) {
+                renderAllMath(box);
+            }
+        }
+
+        // Pemeriksaan 6 Latihan Terbimbing
+        const doneGuided = { 1: false, 2: false, 3: false, 4: false, 5: false, 6: false };
+
+        function setGuidedFeedback(num, ok, text) {
+            const fb = document.getElementById(`fb-${num}`);
+            const badge = document.getElementById(`badge-${num}`);
+            fb.classList.remove('hidden');
+
+            if (ok) {
+                fb.className = 'text-xs font-bold p-3 rounded-xl bg-emerald-100 text-emerald-800 border border-emerald-300';
+                fb.textContent = `✅ ${text}`;
+                badge.textContent = 'Selesai ✓';
+                badge.className = 'text-xs font-extrabold text-emerald-700 bg-emerald-100 px-2.5 py-0.5 rounded-full';
+
+                if (!doneGuided[num]) {
+                    doneGuided[num] = true;
+                    const count = Object.values(doneGuided).filter(Boolean).length;
+                    document.getElementById('guided-score').textContent = count;
+                    if (count === 6) {
+                        document.getElementById('completion-box').classList.remove('hidden');
+                    }
+                }
+            } else {
+                fb.className = 'text-xs font-bold p-3 rounded-xl bg-rose-100 text-rose-800 border border-rose-300';
+                fb.textContent = `⚠️ ${text}`;
+            }
+        }
+
+        // 1: 8,5 dam -> cm (turun 3 tangga: dam -> m -> dm -> cm, x 1.000 = 8.500 cm)
+        function checkQ1() {
+            const step = document.getElementById('q1-step').value;
+            const ans = parseFloat(document.getElementById('q1-ans').value);
+            if (step !== '3') {
+                setGuidedFeedback(1, false, 'Cek Langkah 1: Dari dam ke cm melewati m lalu dm, jadi turun 3 tangga (× 1.000).');
+                return;
+            }
+            if (ans !== 8500) {
+                setGuidedFeedback(1, false, 'Langkah 1 tepat! Hitung Langkah 2: 8,5 × 1.000 = ... cm?');
+                return;
+            }
+            setGuidedFeedback(1, true, 'Tepat! 8,5 dam × 1.000 = 8.500 cm.');
+        }
+
+        // 2: 4 m² -> cm² (turun 2 tangga luas: x 10.000 = 40.000 cm²)
+        function checkQ2() {
+            const step = document.getElementById('q2-step').value;
+            const ans = parseFloat(document.getElementById('q2-ans').value);
+            if (step !== '10000') {
+                setGuidedFeedback(2, false, 'Cek Langkah 1: Tiap 1 tangga luas bernilai × 100. Turun 2 tangga berarti × 100 × 100 = × 10.000.');
+                return;
+            }
+            if (ans !== 40000) {
+                setGuidedFeedback(2, false, 'Langkah 1 benar! Hitung Langkah 2: 4 × 10.000 = ... cm²?');
+                return;
+            }
+            setGuidedFeedback(2, true, 'Mantap! 4 m² = 40.000 cm².');
+        }
+
+        // 3: 9.000 cm³ -> 9.000 ml -> 9 Liter
+        function checkQ3() {
+            const step = parseFloat(document.getElementById('q3-step').value);
+            const ans = parseFloat(document.getElementById('q3-ans').value);
+            if (step !== 9000) {
+                setGuidedFeedback(3, false, 'Cek Langkah 1: Ingat 1 cm³ = 1 ml, jadi 9.000 cm³ = 9.000 ml.');
+                return;
+            }
+            if (ans !== 9) {
+                setGuidedFeedback(3, false, 'Langkah 1 tepat! Sekarang ubah 9.000 ml ke Liter (9.000 ÷ 1.000 = ...).');
+                return;
+            }
+            setGuidedFeedback(3, true, 'Hebat! 9.000 cm³ = 9.000 ml = 9 Liter.');
+        }
+
+        // 4: 1,8 km = 1.800 m -> 1.800 - 600 = 1.200 m
+        function checkQ4() {
+            const step = parseFloat(document.getElementById('q4-step').value);
+            const ans = parseFloat(document.getElementById('q4-ans').value);
+            if (step !== 1800) {
+                setGuidedFeedback(4, false, 'Cek Langkah 1: 1,8 km turun 3 tangga ke meter (× 1.000) = 1.800 m.');
+                return;
+            }
+            if (ans !== 1200) {
+                setGuidedFeedback(4, false, 'Langkah 1 benar! Hitung sisa jarak: 1.800 m - 600 m = ... m?');
+                return;
+            }
+            setGuidedFeedback(4, true, 'Sempurna! Sisa jarak yang ditempuh Edo adalah 1.200 m.');
+        }
+
+        // 5: 2 m² = 20.000 cm² -> 20.000 - 4.500 = 15.500 cm²
+        function checkQ5() {
+            const step = parseFloat(document.getElementById('q5-step').value);
+            const ans = parseFloat(document.getElementById('q5-ans').value);
+            if (step !== 20000) {
+                setGuidedFeedback(5, false, 'Cek Langkah 1: Dari m² ke cm² turun 2 tangga luas (× 10.000), jadi 2 × 10.000 = 20.000 cm².');
+                return;
+            }
+            if (ans !== 15500) {
+                setGuidedFeedback(5, false, 'Langkah 1 tepat! Kurangkan 20.000 cm² - 4.500 cm² = ... cm²?');
+                return;
+            }
+            setGuidedFeedback(5, true, 'Bagus sekali! Luas papan yang belum tertempel adalah 15.500 cm².');
+        }
+
+        // 6: 2 m³ = 2.000 Liter -> 2.000 - 650 = 1.350 Liter
+        function checkQ6() {
+            const step = parseFloat(document.getElementById('q6-step').value);
+            const ans = parseFloat(document.getElementById('q6-ans').value);
+            if (step !== 2000) {
+                setGuidedFeedback(6, false, 'Cek Langkah 1: Ingat 1 m³ = 1.000 Liter, maka 2 m³ = 2.000 Liter.');
+                return;
+            }
+            if (ans !== 1350) {
+                setGuidedFeedback(6, false, 'Langkah 1 benar! Hitung sisa air: 2.000 Liter - 650 Liter = ... Liter?');
+                return;
+            }
+            setGuidedFeedback(6, true, 'Luar biasa! Sisa air di tangki adalah 1.350 Liter.');
+        }
+
+        function resetGuided() {
+            for (let i = 1; i <= 6; i++) {
+                doneGuided[i] = false;
+                const stepEl = document.getElementById(`q${i}-step`);
+                if (stepEl) stepEl.value = '';
+                document.getElementById(`q${i}-ans`).value = '';
+                document.getElementById(`fb-${i}`).classList.add('hidden');
+                const badge = document.getElementById(`badge-${i}`);
+                badge.textContent = 'Belum Selesai';
+                badge.className = 'text-xs font-bold text-slate-400';
+            }
+            document.getElementById('guided-score').textContent = '0';
+            document.getElementById('completion-box').classList.add('hidden');
+        }
+
+        window.onload = function () {
+            updateConverter();
+            renderAllMath();
+        };
+    </script>
+</body>
+</html>
